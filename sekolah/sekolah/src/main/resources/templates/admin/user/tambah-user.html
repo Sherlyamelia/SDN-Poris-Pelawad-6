@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Prestasi Kelas</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" th:href="@{/css/create-kepres.css}" />
+</head>
+<body>
+<!-- Navbar -->
+<div class="navbar">
+  <span class="menu-icon" onclick="toggleSidebar()">☰</span>
+  <div class="right-section">
+    <h1>SDN PORIS PLAWAD 6</h1>
+  </div>
+</div>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+  <div class="admin-profile">
+    <img src="/img/Logo.png" alt="Profil Admin" class="admin-image">
+    <p class="admin-name">ADMIN WEBSITE</p>
+  </div>
+  <ul class="menu-list">
+    <li><a th:href="@{/admin/admin-panel}"><i class="fas fa-home"></i> Dashboard</a></li>
+    <li><a th:href="@{/admin/guru/data-guru}"><i class="fas fa-chalkboard-teacher"></i> Data Guru</a></li>
+    <li class="has-submenu">
+      <a href="#" onclick="toggleSubmenu(event)">
+        <span><i class="fas fa-trophy"></i> Data Prestasi</span>
+        <i class="fas fa-chevron-left submenu-toggle"></i>
+      </a>
+      <ul class="submenu">
+        <li><a th:href="@{/admin/prestasi/dapres-guru}">Prestasi Guru</a></li>
+        <li><a th:href="@{/admin/prestasi/dapres-siswa}">Prestasi Siswa</a></li>
+        <li><a th:href="@{/admin/prestasi/dapres-sekolah}">Prestasi Sekolah</a></li>
+        <li><a th:href="@{/admin/prestasi/dapres-kelas}">Prestasi Kelas</a></li>
+      </ul>
+    </li>
+    <li><a th:href="@{/admin/eskul/data-eskul}"><i class="fas fa-futbol"></i> Ekstrakurikuler</a></li>
+    <li><a th:href="@{/admin/berita/data-berita}"><i class="fas fa-newspaper"></i> Berita</a></li>
+    <li><a th:href="@{/admin/verifikasi-guru}"><i class="fas fa-chalkboard-teacher"></i> Verifikasi Guru</a></li>
+    <li><a th:href="@{/admin/kritik-saran}"><i class="fas fa-inbox"></i> Ulasan</a></li>
+    <li><a href="#" onclick="confirmLogout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+  </ul>
+</div>
+
+<div class="container" id="formContainer">
+  <h2>Create Akun Guru</h2>
+  <form th:action="@{/admin/user/simpan}" method="post" enctype="multipart/form-data" th:object="${tambahUser}">
+
+    <div class="form-group">
+      <label for="name">Nama</label>
+      <input type="text" id="name" th:field="*{name}" placeholder="Nama Lengkap" required />
+    </div>
+
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input type="text" id="username" th:field="*{username}" placeholder="Username" required />
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" th:field="*{email}" placeholder="Email" required />
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Kosongkan untuk default password123">
+    </div>
+
+    <div class="form-group">
+      <label for="keterangan">Keterangan</label>
+      <input type="text" id="keterangan" th:field="*{keterangan}" placeholder="Keterangan" />
+    </div>
+
+    <div class="btn-container">
+      <a href="/admin/user/verifikasi-guru" class="btn-batal">BATAL</a>
+      <button type="submit" class="btn-simpan">SIMPAN</button>
+    </div>
+  </form>
+</div>
+
+  <script>
+    function toggleSubmenu(event) {
+      event.preventDefault();
+      let submenuContainer = event.target.closest(".has-submenu");
+      let submenu = submenuContainer.querySelector(".submenu");
+      let icon = submenuContainer.querySelector(".submenu-toggle");
+      let isOpen = submenu.style.display === "block";
+
+      document.querySelectorAll(".submenu").forEach(s => s.style.display = "none");
+      document.querySelectorAll(".submenu-toggle").forEach(i => i.style.transform = "rotate(0deg)");
+      document.querySelectorAll(".has-submenu").forEach(hs => hs.classList.remove("submenu-open"));
+
+      if (!isOpen) {
+        submenu.style.display = "block";
+        icon.style.transform = "rotate(90deg)";
+        submenuContainer.classList.add("submenu-open");
+      }
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById("sidebar");
+      sidebar.classList.toggle("sidebar-hidden");
+    }
+    function confirmLogout() {
+      Swal.fire({
+        title: 'Yakin ingin logout?',
+        text: "Kamu akan keluar dari sistem.",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Ya, logout',
+        cancelButtonText: 'Batal'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          window.location.href = "/login";
+        }
+      });
+    }
+
+  </script>
+</body>
+</html>

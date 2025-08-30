@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prestasi Kelas - SDN Poris Pelawad 6</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+   margin: 0;
+   padding: 0;
+   font-family: Arial, sans-serif;
+   padding-top: 20px; /* Tambahan agar isi tidak tertutup navbar */
+ }
+
+
+ .wrapper {
+   flex: 1;
+ }
+
+ .navbar {
+   background-color: #708e7a;
+   font-family: 'Arial', sans-serif;
+   color: white;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   padding: 0.5rem 1rem;
+   height: 60px; /* Tetapkan tinggi tetap */
+   position: fixed;
+   top: 0;
+   left: 0;
+   right: 0;
+   width: 100%;
+   z-index: 1000;
+   box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+ }
+
+    .page-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-left: 5px;
+    }
+
+    .logo-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .logo-text {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: white;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .nav-links li:last-child .dropdown-content {
+      right: 0;
+      left: auto;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Dropdown Styles */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Box-shadow lebih tajam */
+    z-index: 9999; /* Pastikan berada di atas elemen lain */
+    border-radius: 5px; /* Tambahan untuk estetika */
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown-content a {
+    color: #111;
+    padding: 10px 15px;
+    display: block;
+    text-decoration: none; /* Pastikan tidak ada underline */
+}
+
+.dropdown-content a:hover {
+    background-color: #f0f0f0;
+}
+
+/* Hamburger Menu (Mobile) */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+}
+
+    .main {
+      width: 90%;
+      max-width: 1400px;
+      margin: 40px auto;
+      padding: 30px 20px;
+      flex: 1;
+      background-color: #f4f8f5;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      color: #198754;
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .search-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .search-filter input,
+    .search-filter select {
+      padding: 10px;
+      font-size: 16px;
+      width: 250px;
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      min-width: 800px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #28a745;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    tr:hover {
+      background-color: #e8f5e9;
+      transition: background-color 0.3s ease;
+    }
+
+    .medal::before {
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      margin-right: 8px;
+    }
+
+    .medal[data-rank="1"]::before {
+      content: "\f091";
+      color: gold;
+    }
+
+    .medal[data-rank="2"]::before {
+      content: "\f091";
+      color: silver;
+    }
+
+    .medal[data-rank="3"]::before {
+      content: "\f091";
+      color: #cd7f32;
+    }
+
+    img.illustration {
+      display: block;
+      margin: 0 auto 30px;
+      max-width: 200px;
+    }
+
+    .footer-full {
+       width: 100%;
+       background-color: #e8fff0;
+       color: #201f1f;
+       margin-top: 50px;
+     }
+
+     /* Social Section */
+     .footer-social {
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       background-color: #5dab8f;
+       color: white;
+       padding: 20px 30px;
+       flex-wrap: wrap;
+     }
+
+     .footer-social span {
+       font-size: 16px;
+       margin-bottom: 10px;
+     }
+
+     .footer-icons a {
+       color: white;
+       margin: 0 10px;
+       font-size: 18px;
+       transition: transform 0.3s;
+     }
+
+     .footer-icons a:hover {
+       transform: scale(1.2);
+     }
+
+     /* Footer Content */
+     .footer-content {
+       display: flex;
+       justify-content: space-between;
+       flex-wrap: wrap;
+       padding: 40px 30px 20px;
+     }
+
+     .footer-column {
+       flex: 1 1 220px;
+       margin: 10px;
+       min-width: 200px;
+     }
+
+     .footer-column h6 {
+   font-size: 18px;           /* Lebih besar */
+   font-weight: 700;          /* Lebih tebal */
+   text-transform: uppercase;
+   margin-bottom: 10px;
+ }
+
+
+     .footer-column hr {
+       width: 60px;
+       height: 3px;
+       background-color: #007BFF;
+       border: none;
+       margin: 5px 0 15px;
+     }
+
+     .footer-column p,
+     .footer-column a {
+       font-size: 14px;
+       color: #333;
+       text-decoration: none;
+       margin-bottom: 10px;
+       display: block;
+     }
+
+     .footer-column a:hover {
+       color: #21D192;
+     }
+
+     .footer-column i {
+       margin-right: 8px;
+       color: #333;
+     }
+
+     .footer-map-inside iframe {
+       width: 100%;
+       height: 150px;
+       border: 0;
+       border-radius: 10px;
+       margin-top: 10px;
+     }
+
+     /* Footer Bottom */
+     .footer-bottom {
+       text-align: center;
+       padding: 15px;
+       background-color: rgba(0, 0, 0, 0.1);
+       font-size: 14px;
+       margin-top: 20px;
+     }
+
+     .footer-bottom a {
+       color: #333;
+       text-decoration: none;
+     }
+
+     .footer-bottom a:hover {
+       color: #21D192;
+     }
+
+    @media screen and (max-width: 768px) {
+      .nav-links {
+               display: none;
+               flex-direction: column;
+               position: fixed;
+               top: 60px;
+               right: 10px;
+               background-color: #708e7a;
+               padding: 8px 10px;
+               border-radius: 8px;
+               z-index: 9999;
+               width: 100px; /* <= Diperkecil dari 200px */
+               box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+             }
+
+             .nav-links li a {
+               font-size: 13px; /* Ukuran teks lebih kecil */
+               padding: 6px 10px; /* Lebih ringkas */
+             }
+
+    .nav-links.active {
+        display: flex;
+    }
+    .logo-container {
+        margin-left: 10px; /* Sesuaikan lagi untuk tampilan mobile */
+    }
+
+    .logo-text {
+        font-size: 1rem; /* Ukuran font lebih kecil agar tetap satu baris */
+    }
+      .hamburger {
+        display: flex;
+      }
+
+      .logo-text {
+        font-size: 1rem;
+      }
+
+      .nav-links a {
+        font-size: 13px;
+      }
+
+      .main {
+        margin: 20px 10px;
+        padding: 20px 10px;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .search-filter input,
+      .search-filter select {
+        width: 100%;
+        font-size: 15px;
+      }
+
+      table {
+        min-width: unset;
+        font-size: 14px;
+      }
+
+      th, td {
+        padding: 10px 8px;
+      }
+
+      .illustration {
+        max-width: 120px;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+
+      .table-container {
+        overflow-x: auto;
+        width: 100%;
+      }
+
+}
+  </style>
+</head>
+<body>
+<div class="page-container">
+  <header>
+    <nav class="navbar">
+      <div class="logo-container">
+        <img src="/img/Logo.png" alt="Logo SDN Poris Pelawad 6" class="logo-img">
+        <span class="logo-text">SDN PORIS PELAWAD 6</span>
+      </div>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a th:href="@{/}">Beranda</a></li>
+        <li class="dropdown">
+          <a href="javascript:void(0)" onclick="toggleDropdown(this)">Profil</a>
+          <div class="dropdown-content">
+            <a th:href="@{/profil/visi-misi}">Visi & Misi</a>
+            <a th:href="@{/profil/guru-tendik}">Guru & Tendik</a>
+            <a th:href="@{/profil/sarana-prasarana}">Sarana & Prasana</a>
+          </div>
+        </li>
+        <li class="dropdown">
+          <a href="javascript:void(0)" onclick="toggleDropdown(this)">Kesiswaan</a>
+          <div class="dropdown-content">
+            <a th:href="@{/kesiswaan/tata-tertib}">Tata Tertib</a>
+            <a th:href="@{/kesiswaan/ekstrakurikuler}">Ekstrakurikuler</a>
+          </div>
+        </li>
+        <li class="dropdown">
+          <a href="javascript:void(0)" onclick="toggleDropdown(this)">Adiwiyata</a>
+          <div class="dropdown-content">
+            <a th:href="@{/adiwiyata/ipmlh}">IPMLH</a>
+            <a th:href="@{/adiwiyata/visi-misi-adiwiyata}">Visi & Misi Adiwiyata</a>
+            <a th:href="@{/adiwiyata/struktur-adiwiyata}">Struktur Adiwiyata</a>
+            <a th:href="@{/adiwiyata/program-adiwiyata}">Program Adiwiyata</a>
+            <a th:href="@{/adiwiyata/dokumentasi-adiwiyata}">Dokumentasi</a>
+          </div>
+        </li>
+        <li class="dropdown">
+          <a href="javascript:void(0)" onclick="toggleDropdown(this)">Prestasi</a>
+          <div class="dropdown-content">
+            <a th:href="@{/prestasi/prestasi-sekolah}">Prestasi Sekolah</a>
+            <a th:href="@{/prestasi/prestasi-guru}">Prestasi Guru</a>
+            <a th:href="@{/prestasi/prestasi-murid}">Prestasi Murid</a>
+            <a th:href="@{/prestasi/prestasi-kelas}">Prestasi Kelas</a>
+          </div>
+        </li>
+        <li class="dropdown">
+          <a href="javascript:void(0)" onclick="toggleDropdown(this)">Informasi</a>
+          <div class="dropdown-content">
+            <a th:href="@{/informasi/ppdb}">PPDB</a>
+            <a th:href="@{/informasi/berita}">Berita</a>
+            <a th:href="@{/informasi/perpustakaan}">Perpustakaan</a>
+            <a href="https://nisn.data.kemdikbud.go.id/">Cek Data Siswa</a>
+            <a href="https://dapo.kemendikdasmen.go.id/sekolah/905EEF46AC7DFCF45E54">Profil Sekolah Dapodik</a>
+            <a href="https://sekolah.penggerak.kemendikdasmen.go.id/gurupenggerak/">Guru Penggerak</a>
+            <a th:href="@{/informasi/kritik-saran}">Ulasan</a>
+          </div>
+        </li>
+        <li><a th:href="@{/login}">Login</a></li>
+      </ul>
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <div class="main">
+    <img src="/img/winner.png" alt="Piala Bintang" class="illustration">
+    <h2>Daftar Prestasi Kelas</h2>
+    <div class="search-filter">
+      <input type="text" id="searchInput" placeholder="Cari nama atau kelas..." onkeyup="filterTable()">
+      <select id="yearFilter" onchange="filterTable()">
+        <option value="">Semua Kelas</option>
+        <option value="1A">1A</option>
+        <option value="1B">1B</option>
+        <option value="2A">2A</option>
+        <option value="2B">2B</option>
+        <option value="3A">3A</option>
+        <option value="3B">3B</option>
+        <option value="4A">4A</option>
+        <option value="4B">4B</option>
+        <option value="5A">5A</option>
+        <option value="5B">5B</option>
+        <option value="6A">6A</option>
+        <option value="6B">6B</option>
+      </select>
+    </div>
+
+    <div class="table-container">
+      <table id="prestasiTable">
+        <thead>
+        <tr>
+          <th>No</th>
+          <th>Nama Siswa</th>
+          <th>Kelas</th>
+          <th>Peringkat</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="prestasi, iterStat : ${daftarPrestasi}">
+          <td th:text="${iterStat.index + 1}"></td>
+          <td th:text="${prestasi.namaSiswa}"></td>
+          <td th:text="${prestasi.Kelas}"></td>
+          <td th:text="${prestasi.peringkat}"></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- Footer -->
+  <footer class="footer-full">
+    <!-- Social Media Section -->
+    <div class="footer-social">
+      <span>Get connected with us on social networks:</span>
+      <div class="footer-icons">
+        <a href="https://www.instagram.com/sdnporispelawad6?igsh=MXN5c2VzZWZ4cnMxdg=="><i class="fab fa-instagram"></i></a>
+        <a href="https://youtu.be/im_xHigWPKI?si=kmsYu0pTS_aeQArx"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.tiktok.com/@sdnporispelawad6?_t=ZS-8xrILfNUF98&_r=1v"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+
+    <!-- Footer Content -->
+    <div class="footer-content">
+      <div class="footer-column">
+        <h6>Profil Sekolah</h6>
+        <hr />
+        <a th:href="@{/profil/visi-misi}">Visi & Misi</a>
+        <a th:href="@{/profil/guru-tendik}">Guru & Tendik</a>
+        <a th:href="@{/profil/sarana-prasarana}">Sarana & Prasana</a>
+
+      </div>
+
+      <div class="footer-column">
+        <h6>Informasi</h6>
+        <hr />
+        <a th:href="@{/informasi/ppdb}">PPDB</a>
+        <a th:href="@{/informasi/berita}">Berita</a>
+        <a th:href="@{/informasi/perpustakaan}">Perpustakaan</a>
+
+      </div>
+
+      <div class="footer-column">
+        <h6>Contact</h6>
+        <hr />
+        <p><i class="fas fa-envelope"></i> sdnporispelawa6@gmail.com</p>
+        <p><i class="fas fa-phone"></i> +62 8588 2135 213</p>
+        <P><i class="fab fa-tiktok"></i> sdnporispelawad6</P>
+        <P><i class="fab fa-youtube"></i> SDN PP6 CHANEL </P>
+        <P><i class="fab fa-instagram"></i> sdnporidpelawad6</P>
+      </div>
+
+      <div class="footer-column">
+        <h6>Informasi Sekolah</h6>
+        <hr />
+        <p>SDN Poris Pelawad 6 - Kota Tangerang, Banten.<br>
+          Alamat: Jl. Panglima Polim Plawad No.Rt 02/02, RT.005/RW.002, Poris Plawad Utara, Kec. Cipondoh,<br>
+          Kota Tangerang, Banten 15141.</p>
+
+        <div class="footer-map-inside">
+          <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.6003677171193!2d106.66131747480286!3d-6.184204793803299!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f9004e6adedd%3A0x71d5332d19e1d1b2!2sSDN%20Poris%20Pelawad%206!5e0!3m2!1sid!2sid!4v1747975049123!5m2!1sid!2sid"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>© 2025 SDN Poris Pelawad 6. All Rights Reserved.</p>
+      <!-- Footer Bottom -->
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Hamburger menu toggle
+    function toggleMenu() {
+        const navLinks = document.getElementById("nav-links");
+        navLinks.classList.toggle("active");
+    }
+
+  function toggleDropdown(element) {
+    const dropdown = element.parentElement;
+    dropdown.classList.toggle('open');
+  }
+
+  function filterTable() {
+    const input = document.getElementById('searchInput').value.toLowerCase();
+    const year = document.getElementById('yearFilter').value.toLowerCase();
+    const table = document.getElementById('prestasiTable');
+    const rows = table.getElementsByTagName('tr');
+
+    for (let i = 1; i < rows.length; i++) {
+      const nama = rows[i].cells[1].textContent.toLowerCase();
+      const kelas = rows[i].cells[2].textContent.toLowerCase();
+
+      const shouldShow =
+        (nama.includes(input) || kelas.includes(input)) &&
+        (year === "" || kelas === year);
+
+      rows[i].style.display = shouldShow ? "" : "none";
+    }
+  }
+</script>
+</body>
+</html>

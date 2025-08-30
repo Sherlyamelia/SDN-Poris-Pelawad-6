@@ -1,0 +1,447 @@
+ /* Global Styles */
+         * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  padding-top: 20px; /* Tambahan agar isi tidak tertutup navbar */
+}
+
+.wrapper {
+  flex: 1;
+
+}
+
+.navbar {
+  background-color: #708e7a;
+  font-family: 'Arial', sans-serif;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  height: 60px; /* Tetapkan tinggi tetap */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: 5px; /* Jarak dari tepi kiri */
+}
+
+.logo-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.logo-text {
+    font-size: 1.4rem; /* Ukuran yang sedikit lebih besar */
+    font-weight: bold;
+    color: white;
+    white-space: nowrap; /* Memastikan teks tetap satu baris */
+}
+
+/* Navigation Links */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-links li:last-child .dropdown-content {
+    right: 0;
+    left: auto;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px; /* Ubah ukuran font jadi sedikit lebih besar */
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+
+/* Dropdown Styles */
+.dropdown-content {
+    display: none;
+    position: absolute; /* Pastikan ini ada untuk submenu */
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 999; /* Tambahkan ini agar selalu berada di atas elemen lain */
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown-content a {
+    color: rgb(17, 17, 17);
+    padding: 10px 15px;
+    display: block;
+}
+
+.dropdown-content a:hover {
+    background-color: #f0f0f0;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+}
+/* Data Pegawai Section */
+.pegawai {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.pegawai-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 0 20px;
+}
+.guru-image img {
+  width: 100%;
+  max-width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto;
+}
+
+
+.card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: #f0f0f0;
+}
+
+.card h3 {
+    margin: 15px 0 5px;
+}
+
+.card p {
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.card button {
+    background-color: #708e7a;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%; /* Buat tombol selebar kartu */
+        max-width: 200px; /* Tapi batasi maksimum */
+        margin: 0 auto; /* Tengah-kan */
+        display: block; /* Agar bisa ditengah dengan margin auto */
+}
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+.modal-content img {
+    margin-bottom: 10px;
+}
+
+.modal-content {
+    background-color: white;
+    margin: 10% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 8px;
+    text-align: center;
+    box-sizing: border-box; /* Hitung padding ke dalam lebar */
+    overflow-wrap: break-word;
+    overflow-x: hidden; /* Hilangkan scroll horizontal */
+    font-size: 13px; /* Atur ukuran font agar proporsional */
+    line-height: 1.5; /* Atur jarak antar baris */
+}
+
+.modal-photo {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto 15px;
+}
+.modal-content table {
+  table-layout: auto; /* Agar tabel menyesuaikan konten */
+  width: 100%; /* Sesuaikan lebar tabel dengan modal */
+  border-collapse: collapse; /* Mengurangi jarak antar kolom */
+}
+
+.modal-content td {
+  word-wrap: break-word; /* Memastikan kata panjang terpotong */
+  white-space: normal; /* Bungkus teks panjang */
+  overflow-wrap: break-word;
+}
+
+table {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    width: 40%;
+    background-color: #f0f0f0;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    cursor: pointer;
+}
+
+.footer-full {
+      width: 100%;
+      background-color: #e8fff0;
+      color: #201f1f;
+      margin-top: 50px;
+    }
+
+    /* Social Section */
+    .footer-social {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #5dab8f;
+      color: white;
+      padding: 20px 30px;
+      flex-wrap: wrap;
+    }
+
+    .footer-social span {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .footer-icons a {
+      color: white;
+      margin: 0 10px;
+      font-size: 18px;
+      transition: transform 0.3s;
+    }
+
+    .footer-icons a:hover {
+      transform: scale(1.2);
+    }
+
+    /* Footer Content */
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 40px 30px 20px;
+    }
+
+    .footer-column {
+      flex: 1 1 220px;
+      margin: 10px;
+      min-width: 200px;
+    }
+
+    .footer-column h6 {
+  font-size: 18px;           /* Lebih besar */
+  font-weight: 700;          /* Lebih tebal */
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+
+    .footer-column hr {
+      width: 60px;
+      height: 3px;
+      background-color: #007BFF;
+      border: none;
+      margin: 5px 0 15px;
+    }
+
+    .footer-column p,
+    .footer-column a {
+      font-size: 14px;
+      color: #333;
+      text-decoration: none;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .footer-column a:hover {
+      color: #21D192;
+    }
+
+    .footer-column i {
+      margin-right: 8px;
+      color: #333;
+    }
+
+    .footer-map-inside iframe {
+      width: 100%;
+      height: 150px;
+      border: 0;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    /* Footer Bottom */
+    .footer-bottom {
+      text-align: center;
+      padding: 15px;
+      background-color: rgba(0, 0, 0, 0.1);
+      font-size: 14px;
+      margin-top: 20px;
+    }
+
+    .footer-bottom a {
+      color: #333;
+      text-decoration: none;
+    }
+
+    .footer-bottom a:hover {
+      color: #21D192;
+    }
+
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .nav-links {
+           display: none;
+           flex-direction: column;
+           position: fixed;
+           top: 60px;
+           right: 10px;
+           background-color: #708e7a;
+           padding: 8px 10px;
+           border-radius: 8px;
+           z-index: 9999;
+           width: 100px; /* <= Diperkecil dari 200px */
+           box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+         }
+
+         .nav-links li a {
+           font-size: 13px; /* Ukuran teks lebih kecil */
+           padding: 6px 10px; /* Lebih ringkas */
+         }
+
+
+    .nav-links.active {
+        display: flex;
+    }
+    .logo-container {
+        margin-left: 10px; /* Sesuaikan lagi untuk tampilan mobile */
+    }
+
+    .logo-text {
+        font-size: 1rem; /* Ukuran font lebih kecil agar tetap satu baris */
+    }
+    .hamburger {
+        display: flex;
+    }
+
+    .navbar {
+        padding: 1rem;
+    }
+    .card img {
+            width: 100%;
+            height: 200px; /* Ganti ke ukuran tetap */
+            object-fit: cover; /* Memastikan gambar tetap terpotong dengan baik */
+            border-radius: 8px;
+            max-height: 300px; /* Menetapkan batas tinggi maksimum agar gambar tidak terlalu tinggi */
+        }
+
+    .card button {
+        width: 100%;
+        max-width: 250px;
+        font-size: 14px;
+        padding: 10px;
+      }
+    .col {
+        flex: 0 0 48%;
+        max-width: 48%;
+      }
+      .pegawai-container {
+          grid-template-columns: repeat(2, 1fr);
+
+        }
+
+
+    }
+    @media screen and (max-width: 375px) {
+  .modal-content {
+    width: 90%; /* Sesuaikan ukuran modal dengan lebar layar */
+    padding: 10px; /* Kurangi padding jika perlu */
+    font-size: 12px; /* Perkecil ukuran font untuk layar kecil */
+  }
+
+  .modal-content table {
+    width: 100%; /* Pastikan tabel menyesuaikan ukuran modal */
+  }
+
+  .modal-content td {
+    white-space: normal; /* Memastikan teks panjang terbungkus */
+    word-wrap: break-word; /* Potong kata jika terlalu panjang */
+    overflow-wrap: break-word;
+  }
+}

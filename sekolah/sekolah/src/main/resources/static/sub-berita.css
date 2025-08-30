@@ -1,0 +1,220 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #708e7a;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .konten-berita {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .konten-berita img {
+            width: 60%; /* Mengecilkan ukuran gambar */
+            height: auto; /* Menyesuaikan tinggi secara proporsional */
+            display: block; /* Mengatur gambar menjadi block-level */
+            margin: 0 auto 20px auto; /* Membuat gambar berada di tengah */
+            border-radius: 8px;
+        }
+
+        .konten-berita h2 {
+            font-size: 24px;
+            margin-top: 20px;
+            color: #000000;
+        }
+
+        .konten-berita p {
+            font-size: 16px;
+            color: #666;
+            margin-top: 15px;
+            line-height: 1.8;
+        }
+
+        .info-meta {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #708e7a;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+            margin-top: 30px;
+        }
+
+        .btn-back:hover {
+            background-color: #708e7a;
+        }
+        .footer-full {
+               width: 100%;
+               background-color: #e8fff0;
+               color: #201f1f;
+               margin-top: 50px;
+             }
+
+             /* Social Section */
+             .footer-social {
+               display: flex;
+               justify-content: space-between;
+               align-items: center;
+               background-color: #5dab8f;
+               color: white;
+               padding: 20px 30px;
+               flex-wrap: wrap;
+             }
+
+             .footer-social span {
+               font-size: 16px;
+               margin-bottom: 10px;
+             }
+
+             .footer-icons a {
+               color: white;
+               margin: 0 10px;
+               font-size: 18px;
+               transition: transform 0.3s;
+             }
+
+             .footer-icons a:hover {
+               transform: scale(1.2);
+             }
+
+             /* Footer Content */
+             .footer-content {
+               display: flex;
+               justify-content: space-between;
+               flex-wrap: wrap;
+               padding: 40px 30px 20px;
+             }
+
+             .footer-column {
+               flex: 1 1 220px;
+               margin: 10px;
+               min-width: 200px;
+             }
+
+             .footer-column h6 {
+           font-size: 18px;           /* Lebih besar */
+           font-weight: 700;          /* Lebih tebal */
+           text-transform: uppercase;
+           margin-bottom: 10px;
+         }
+
+
+             .footer-column hr {
+               width: 60px;
+               height: 3px;
+               background-color: #007BFF;
+               border: none;
+               margin: 5px 0 15px;
+             }
+
+             .footer-column p,
+             .footer-column a {
+               font-size: 14px;
+               color: #333;
+               text-decoration: none;
+               margin-bottom: 10px;
+               display: block;
+             }
+
+             .footer-column a:hover {
+               color: #21D192;
+             }
+
+             .footer-column i {
+               margin-right: 8px;
+               color: #333;
+             }
+
+             .footer-map-inside iframe {
+               width: 100%;
+               height: 150px;
+               border: 0;
+               border-radius: 10px;
+               margin-top: 10px;
+             }
+
+             /* Footer Bottom */
+             .footer-bottom {
+               text-align: center;
+               padding: 15px;
+               background-color: rgba(0, 0, 0, 0.1);
+               font-size: 14px;
+               margin-top: 20px;
+             }
+
+             .footer-bottom a {
+               color: #333;
+               text-decoration: none;
+             }
+
+             .footer-bottom a:hover {
+               color: #21D192;
+             }
+
+
+        /* Responsivitas */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 24px;
+            }
+
+            .konten-berita h2 {
+                font-size: 22px;
+            }
+
+            .konten-berita p {
+                font-size: 14px;
+            }
+
+            .info-meta {
+                font-size: 12px;
+            }
+
+            /* Footer Adjustments */
+        .footer {
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+        .social-link {
+        font-size: 10px; /* Ukuran lebih kecil untuk teks */
+    }
+
+    .social-media {
+        gap: 10px; /* Kurangi jarak antar elemen */
+    }
+        }
